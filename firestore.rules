@@ -1,0 +1,72 @@
+rules_version = '2';
+// Règles de sécurité — Hlou Sfaxien
+// - Le public lit : paramètres, catégories, produits visibles
+// - Le public peut seulement CRÉER une commande (champs vérifiés)
+// - Tout le reste est réservé aux administrateurs (collection admins/{uid})
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function str(v, min, max) { return v is string && v.size() >= min && v.size() <= max; }
+
+    function validNewOrder() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['number','items','name','phone','date','occasion','note','total','status','channel','lang','createdAt'])
+        && d.keys().hasAll(['number','items','name','phone','total','status','createdAt'])
+        && d.status == 'nouvelle'
+        && d.createdAt == request.time
+        && str(d.number, 4, 30)
+        && str(d.name, 1, 80)
+        && str(d.phone, 8, 20)
+        && d.items is list && d.items.size() > 0 && d.items.size() <= 40
+        && d.total is number && d.total >= 0 && d.total < 100000
+        && (!('date' in d) || str(d.date, 0, 10))
+        && (!('occasion' in d) || str(d.occasion, 0, 80))
+        && (!('note' in d) || str(d.note, 0, 1000))
+        && (!('channel' in d) || d.channel in ['site', 'whatsapp'])
+        && (!('lang' in d) || d.lang in ['fr', 'ar']);
+    }
+
+    function validProduct() {
+      let d = request.resource.data;
+      return str(d.fr, 1, 80)
+        && (!('price' in d) || d.price == null || (d.price is number && d.price >= 0))
+        && (!('active' in d) || d.active is bool);
+    }
+
+    // Un admin peut lire sa propre fiche (pour vérifier ses droits). Création via la console uniquement.
+    match /admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    match /settings/{doc} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /categories/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /products/{id} {
+      allow read: if resource.data.active == true || isAdmin();
+      allow create, update: if isAdmin() && validProduct();
+      allow delete: if isAdmin();
+    }
+
+    match /orders/{id} {
+      allow create: if isAdmin() || validNewOrder();
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Tout le reste est fermé
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

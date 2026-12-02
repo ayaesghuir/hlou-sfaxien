@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hlou Sfaxien — حلو صفاقسي · Pâtisserie artisanale à Sfax</title>
+<meta name="description" content="Hlou Sfaxien by Amira : pâtisseries traditionnelles sfaxiennes avec une touche moderne. Mlabbes, sablés, chocolat, gâteaux d'anniversaire et coffrets. Commande au 28 240 737.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBF6EE; --surface:#F3EADB; --card:#FFFDF9;
+  --ink:#2B1B14; --ink-2:#6E5A4E;
+  --pist:#7C8F3E; --pist-d:#5E6E2C; --rose:#C96F86; --rose-l:#F2D7DD;
+  --gold:#B8893B; --gold-l:#E6CFA0; --cocoa:#3A241A;
+  --r:22px; --r-s:14px;
+  --sh:0 18px 40px -22px rgba(58,36,26,.45);
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --f-ar:'Aref Ruqaa',serif; --f-disp:'Cormorant Garamond',serif; --f-body:'Tajawal',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--f-body);background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{width:min(1200px,92vw);margin-inline:auto}
+section{padding:clamp(72px,11vw,140px) 0;position:relative}
+
+/* tile pattern (étoile à 8 branches, motif de la médina) */
+.pattern{position:absolute;inset:0;pointer-events:none;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%233A241A' stroke-width='1.2'%3E%3Cpath d='M32 8l7 17 17 7-17 7-7 17-7-17-17-7 17-7z'/%3E%3Crect x='20' y='20' width='24' height='24' transform='rotate(45 32 32)'/%3E%3C/g%3E%3C/svg%3E");}
+
+/* ===== LOADER ===== */
+#loader{position:fixed;inset:0;z-index:100;background:var(--cocoa);display:grid;place-items:center;transition:opacity .7s var(--ease),visibility .7s}
+#loader.done{opacity:0;visibility:hidden}
+#loader svg path{stroke:var(--gold-l);stroke-width:2;fill:none;stroke-dasharray:640;stroke-dashoffset:640;animation:draw 1.6s var(--ease) forwards}
+#loader .ln{font-family:var(--f-ar);color:var(--gold-l);font-size:2.4rem;text-align:center;margin-top:-118px;opacity:0;animation:fade .8s .9s forwards}
+#loader .sub{font-family:var(--f-disp);font-style:italic;color:#d9c3a0;text-align:center;letter-spacing:.2em;font-size:.95rem;opacity:0;animation:fade .8s 1.2s forwards;margin-top:60px}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
+
+/* ===== NAV ===== */
+header{position:fixed;top:0;inset-inline:0;z-index:50;transition:all .35s var(--ease)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:84px;transition:height .35s var(--ease)}
+header.scrolled{background:rgba(251,246,238,.82);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(58,36,26,.08)}
+header.scrolled .wrap{height:66px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{width:38px;height:44px}
+.logo b{font-family:var(--f-ar);font-size:1.55rem;font-weight:700;line-height:1;display:block}
+.logo small{font-family:var(--f-disp);font-style:italic;font-size:.85rem;color:var(--ink-2);display:block;line-height:1.1}
+nav ul{display:flex;gap:30px;list-style:none}
+nav a{font-weight:500;font-size:.95rem;position:relative}
+nav a::after{content:"";position:absolute;inset-inline:0;bottom:-4px;height:1.5px;background:var(--gold);transform:scaleX(0);transition:transform .25s var(--ease)}
+nav a:hover::after{transform:scaleX(1)}
+.nav-r{display:flex;align-items:center;gap:12px}
+.lang{border:1px solid rgba(58,36,26,.2);border-radius:99px;padding:6px 14px;font-weight:700;font-size:.85rem;transition:.2s}
+.lang:hover{background:var(--ink);color:var(--bg)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:99px;font-weight:700;font-size:.98rem;transition:transform .2s var(--ease),box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-dark{background:var(--cocoa);color:var(--bg);box-shadow:var(--sh)}
+.btn-dark:hover{background:#4c3022}
+.btn-line{border:1.5px solid var(--cocoa)}
+.btn-line:hover{background:var(--cocoa);color:var(--bg)}
+.btn svg{width:18px;height:18px}
+.burger{display:none;width:42px;height:42px;border-radius:50%;border:1px solid rgba(58,36,26,.2)}
+
+/* ===== HERO ===== */
+.hero{min-height:100svh;display:flex;align-items:center;padding-top:120px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,80px);align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;color:var(--pist-d);font-weight:700}
+.eyebrow::before{content:"";width:34px;height:1.5px;background:currentColor}
+.hero h1{font-family:var(--f-ar);font-weight:700;font-size:clamp(2.6rem,5.4vw,4.9rem);line-height:1.2;margin:18px 0 6px;color:var(--cocoa)}
+.hero h1 em{font-style:normal;color:var(--rose)}
+.hero .fr-title{font-family:var(--f-disp);font-style:italic;font-size:clamp(1.4rem,2.4vw,2rem);color:var(--ink-2);margin-bottom:22px}
+.hero p.lead{max-width:470px;color:var(--ink-2);font-size:1.08rem;margin-bottom:34px}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero .facts{display:flex;gap:34px;margin-top:46px;flex-wrap:wrap}
+.hero .facts div b{font-family:var(--f-disp);font-size:2rem;display:block;line-height:1;color:var(--cocoa)}
+.hero .facts div span{font-size:.85rem;color:var(--ink-2)}
+
+.arch-stage{position:relative;justify-self:center;width:min(440px,100%)}
+.arch{position:relative;aspect-ratio:4/5.3;border-radius:999px 999px var(--r) var(--r);overflow:hidden;box-shadow:0 40px 80px -40px rgba(58,36,26,.6);background:var(--surface)}
+.arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.2s var(--ease),transform 6s linear}
+.arch img.on{opacity:1;transform:scale(1)}
+.arch-frame{position:absolute;inset:-14px;border:1.5px solid var(--gold);border-radius:999px 999px calc(var(--r) + 10px) calc(var(--r) + 10px);pointer-events:none}
+.arch-caption{position:absolute;bottom:22px;inset-inline:22px;background:rgba(255,253,249,.9);backdrop-filter:blur(8px);border-radius:var(--r-s);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:.95rem}
+.arch-caption small{color:var(--ink-2);font-weight:500}
+.seal{position:absolute;top:8%;inset-inline-start:-48px;width:118px;height:118px;animation:spin 18s linear infinite}
+.seal text{font-family:var(--f-body);font-size:10.5px;letter-spacing:3px;font-weight:700;fill:var(--cocoa)}
+.seal-core{position:absolute;top:calc(8% + 34px);inset-inline-start:-14px;width:50px;height:50px;border-radius:50%;background:var(--rose);display:grid;place-items:center;color:#fff;font-size:1.3rem}
+@keyframes spin{to{transform:rotate(360deg)}}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.45;z-index:-1}
+.blob.b1{width:380px;height:380px;background:var(--rose-l);top:-60px;inset-inline-end:-80px}
+.blob.b2{width:300px;height:300px;background:#dfe5c4;bottom:-40px;inset-inline-start:-60px}
+
+/* ===== MARQUEE ===== */
+.marquee{background:var(--cocoa);color:var(--gold-l);padding:20px 0;overflow:hidden;white-space:nowrap}
+.marquee .track{display:inline-flex;gap:48px;animation:mq 38s linear infinite}
+.marquee span{font-family:var(--f-disp);font-style:italic;font-size:1.5rem;display:inline-flex;align-items:center;gap:48px}
+.marquee span::after{content:"✦";font-style:normal;font-size:.9rem;color:var(--rose)}
+[dir=rtl] .marquee .track{animation-name:mqr}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes mqr{to{transform:translateX(50%)}}
+
+/* ===== TITLES ===== */
+.s-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:54px;flex-wrap:wrap}
+.s-head h2{font-family:var(--f-disp);font-weight:600;font-size:clamp(2.3rem,4.8vw,4rem);line-height:1.05;color:var(--cocoa)}
+.s-head h2 .ar{font-family:var(--f-ar);display:block;font-size:.62em;color:var(--rose);margin-bottom:6px;font-weight:400}
+[dir=rtl] .s-head h2{font-family:var(--f-ar);font-weight:700}
+[dir=rtl] .s-head h2 .ar{font-family:var(--f-disp);font-style:italic}
+.s-head p{max-width:420px;color:var(--ink-2)}
+
+/* ===== STORY ===== */
+.story .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.story-imgs{position:relative;height:clamp(420px,48vw,580px)}
+.story-imgs img{position:absolute;object-fit:cover;border-radius:var(--r);box-shadow:var(--sh)}
+.story-imgs .i1{width:66%;height:78%;top:0;inset-inline-start:0;border-radius:999px 999px var(--r) var(--r)}
+.story-imgs .i2{width:52%;height:52%;bottom:0;inset-inline-end:0;border:8px solid var(--bg)}
+.story h3{font-family:var(--f-ar);font-size:clamp(2rem,3.6vw,3rem);color:var(--cocoa);line-height:1.3;margin:14px 0 18px}
+.story p{color:var(--ink-2);margin-bottom:16px;font-size:1.05rem}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.values div{background:var(--card);border-radius:var(--r-s);padding:18px;border:1px solid rgba(58,36,26,.07)}
+.values svg{width:28px;height:28px;color:var(--pist);margin-bottom:8px}
+.values b{display:block;font-size:.98rem}
+.values span{font-size:.85rem;color:var(--ink-2)}
+
+/* ===== COLLECTION ===== */
+.collection{background:var(--surface)}
+.filters{display:flex;gap:10px;flex-wrap:wrap}
+.filters button{padding:10px 20px;border-radius:99px;border:1.5px solid rgba(58,36,26,.18);font-weight:500;transition:.2s}
+.filters button:hover{border-color:var(--cocoa)}
+.filters button.on{background:var(--cocoa);color:var(--bg);border-color:var(--cocoa)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
+.card{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:0 1px 0 rgba(58,36,26,.06);transition:transform .3s var(--ease),box-shadow .3s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-6px);box-shadow:var(--sh)}
+.card .ph{position:relative;aspect-ratio:1/1;overflow:hidden;cursor:zoom-in}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.card:hover .ph img{transform:scale(1.06)}
+.tag{position:absolute;top:14px;inset-inline-start:14px;background:rgba(255,253,249,.92);padding:5px 12px;border-radius:99px;font-size:.75rem;font-weight:700;color:var(--pist-d)}
+.card .bd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h4{font-family:var(--f-disp);font-size:1.45rem;font-weight:600;line-height:1.15}
+[dir=rtl] .card h4{font-family:var(--f-ar);font-weight:700}
+.card .alt{font-family:var(--f-ar);color:var(--rose);font-size:1.05rem}
+[dir=rtl] .card .alt{font-family:var(--f-disp);font-style:italic}
+.card .ft{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:14px}
+.price{font-weight:700;color:var(--cocoa)}
+.price.q{font-weight:500;color:var(--ink-2);font-size:.9rem}
+.add{width:44px;height:44px;border-radius:50%;background:var(--pist);color:#fff;display:grid;place-items:center;font-size:1.5rem;transition:.2s}
+.add:hover{background:var(--pist-d);transform:rotate(90deg)}
+.add.pop{animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.25)}}
+
+/* ===== OCCASIONS (bento) ===== */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:240px;gap:18px}
+.tile{position:relative;border-radius:var(--r);overflow:hidden;color:#fff;cursor:pointer}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.tile:hover img{transform:scale(1.07)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(43,27,20,.82))}
+.tile .tx{position:absolute;bottom:22px;inset-inline:22px;z-index:2}
+.tile .tx b{font-family:var(--f-ar);font-size:1.9rem;display:block;line-height:1.2}
+.tile .tx span{font-family:var(--f-disp);font-style:italic;font-size:1.15rem;opacity:.9}
+.t1{grid-column:span 2;grid-row:span 2}.t2{grid-column:span 2}.t3,.t4{grid-column:span 1}
+
+/* ===== STEPS ===== */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:s}
+.step{background:var(--card);border-radius:var(--r);padding:34px 28px;position:relative;border:1px solid rgba(58,36,26,.07)}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:var(--f-disp);font-size:3.6rem;color:var(--gold-l);line-height:1;display:block;margin-bottom:14px}
+.step b{font-size:1.2rem;display:block;margin-bottom:6px}
+.step p{color:var(--ink-2)}
+
+/* ===== GALLERY ===== */
+.gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4vw 30px;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal img{height:clamp(280px,34vw,420px);width:auto;border-radius:var(--r);scroll-snap-align:center;cursor:zoom-in;transition:transform .3s var(--ease)}
+.gal img:hover{transform:translateY(-6px)}
+
+/* ===== CTA / CONTACT ===== */
+.cta{background:var(--cocoa);color:var(--bg);border-radius:clamp(24px,4vw,48px);padding:clamp(48px,7vw,90px);display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+.cta h2{font-family:var(--f-ar);font-size:clamp(2.2rem,4.8vw,3.8rem);line-height:1.25;color:var(--gold-l)}
+.cta p{color:#d9c8b4;margin:14px 0 28px;max-width:480px}
+.cta .btn-gold{background:var(--gold-l);color:var(--cocoa)}
+.cta .btn-gold:hover{background:#f0dcb3}
+.cta .btn-ghost{border:1.5px solid rgba(251,246,238,.4);color:var(--bg)}
+.cta .btn-ghost:hover{background:rgba(251,246,238,.1)}
+.contact-list{display:grid;gap:14px}
+.contact-list a{display:flex;align-items:center;gap:14px;background:rgba(251,246,238,.06);border:1px solid rgba(251,246,238,.12);padding:16px 18px;border-radius:var(--r-s);transition:.2s}
+.contact-list a:hover{background:rgba(251,246,238,.12)}
+.contact-list svg{width:22px;height:22px;color:var(--gold-l);flex:none}
+.contact-list small{display:block;color:#bba58e;font-size:.8rem}
+footer{padding:50px 0 40px;color:var(--ink-2);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+
+/* ===== BOX (panier) ===== */
+.fab{position:fixed;bottom:24px;inset-inline-end:24px;z-index:40;background:var(--cocoa);color:var(--bg);border-radius:99px;padding:14px 22px 14px 18px;display:flex;align-items:center;gap:10px;font-weight:700;box-shadow:0 20px 40px -14px rgba(43,27,20,.6);transform:translateY(140%);transition:transform .45s var(--ease)}
+.fab.show{transform:none}
+.fab svg{width:22px;height:22px}
+.fab .n{background:var(--rose);color:#fff;border-radius:99px;min-width:24px;height:24px;display:grid;place-items:center;font-size:.8rem;padding:0 6px}
+.drawer-bg{position:fixed;inset:0;background:rgba(43,27,20,.45);z-index:60;opacity:0;visibility:hidden;transition:.35s}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(440px,100%);background:var(--bg);z-index:61;transform:translateX(105%);transition:transform .45s var(--ease);display:flex;flex-direction:column}
+[dir=rtl] .drawer{transform:translateX(-105%)}
+body.box-open .drawer{transform:none}
+body.box-open .drawer-bg{opacity:1;visibility:visible}
+.dr-h{padding:24px 26px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(58,36,26,.1)}
+.dr-h h3{font-family:var(--f-ar);font-size:1.8rem;color:var(--cocoa);line-height:1.1}
+.dr-h small{display:block;font-family:var(--f-disp);font-style:italic;color:var(--ink-2);font-size:1rem}
+.x{width:40px;height:40px;border-radius:50%;border:1px solid rgba(58,36,26,.2);font-size:1.2rem}
+.dr-b{flex:1;overflow:auto;padding:18px 26px}
+.empty{text-align:center;color:var(--ink-2);padding:40px 10px}
+.empty svg{width:70px;height:70px;margin:0 auto 14px;color:var(--gold)}
+.line{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px dashed rgba(58,36,26,.14)}
+.line img{width:64px;height:64px;border-radius:12px;object-fit:cover}
+.line b{display:block;font-size:.98rem;line-height:1.25}
+.line small{color:var(--ink-2)}
+.qty{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:99px;padding:4px;border:1px solid rgba(58,36,26,.1)}
+.qty button{width:28px;height:28px;border-radius:50%;background:var(--surface);font-weight:700}
+.qty span{min-width:18px;text-align:center;font-weight:700}
+.form{display:grid;gap:12px;margin-top:22px}
+.form label{font-size:.82rem;font-weight:700;color:var(--ink-2)}
+.form input,.form select,.form textarea{width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:1px solid rgba(58,36,26,.18);background:var(--card);color:var(--ink);margin-top:4px}
+.form textarea{resize:vertical;min-height:70px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dr-f{padding:18px 26px 24px;border-top:1px solid rgba(58,36,26,.1);background:var(--surface)}
+.total{display:flex;justify-content:space-between;margin-bottom:12px;font-weight:700}
+.total small{font-weight:400;color:var(--ink-2);display:block;font-size:.8rem}
+.wa{width:100%;justify-content:center;background:#1F8A4C;color:#fff}
+.wa:hover{background:#18753f}
+.wa[disabled]{opacity:.45;pointer-events:none}
+
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(20,12,8,.92);z-index:90;display:grid;place-items:center;opacity:0;visibility:hidden;transition:.3s;padding:4vw}
+.lb.on{opacity:1;visibility:visible}
+.lb img{max-height:86vh;max-width:92vw;border-radius:18px}
+.lb .x{position:absolute;top:20px;inset-inline-end:20px;color:#fff;border-color:rgba(255,255,255,.3)}
+
+.toast{position:fixed;bottom:96px;inset-inline-end:24px;background:var(--pist-d);color:#fff;padding:10px 18px;border-radius:99px;font-weight:700;font-size:.9rem;z-index:41;opacity:0;transform:translateY(10px);transition:.3s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* RTL */
+[dir=rtl] body{font-family:'Tajawal',sans-serif}
+[dir=ltr] .hero h1,[dir=ltr] .story h3,[dir=ltr] .cta h2{text-align:left}
+[dir=rtl] .btn svg.arr{transform:scaleX(-1)}
+[dir=rtl] .fr-title{direction:ltr;text-align:right}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+
+/* v2 : annonce, commande sur le site */
+.ann{background:var(--rose);color:#fff;text-align:center;font-weight:700;font-size:.9rem;padding:8px 4vw}
+.site-btn{width:100%;justify-content:center;margin-top:10px}
+.err{color:#b3261e;font-size:.85rem;font-weight:700;margin-top:8px;min-height:1px}
+.closed{background:var(--rose-l);color:var(--cocoa);border-radius:12px;padding:12px 14px;font-weight:700;font-size:.9rem;text-align:center}
+.wa[hidden],.site-btn[hidden]{display:none}
+.okm{position:fixed;inset:0;z-index:95;background:rgba(43,27,20,.55);display:grid;place-items:center;padding:20px;opacity:0;visibility:hidden;transition:.3s}
+.okm.on{opacity:1;visibility:visible}
+.okc{background:var(--bg);border-radius:var(--r);padding:36px 30px;max-width:400px;text-align:center;display:grid;gap:10px;justify-items:center}
+.okic{width:64px;height:64px;border-radius:50%;background:var(--pist);color:#fff;display:grid;place-items:center;font-size:2rem}
+.okc h3{font-family:var(--f-disp);font-size:1.9rem;color:var(--cocoa)}
+.okc p{color:var(--ink-2)}
+.card .desc{font-size:.88rem;color:var(--ink-2);line-height:1.45;margin-top:4px}
+/* responsive */
+@media (max-width:980px){
+  nav ul{display:none}
+  nav.open ul{display:flex;position:absolute;top:100%;inset-inline:0;flex-direction:column;background:var(--bg);padding:24px 4vw;gap:18px;box-shadow:var(--sh)}
+  .burger{display:grid;place-items:center}
+  .nav-r .btn{display:none}
+  .hero .wrap,.story .wrap,.cta{grid-template-columns:1fr}
+  .hero{padding-top:110px}
+  .arch-stage{width:min(360px,82%);margin-top:20px}
+  .seal{inset-inline-start:-30px;width:96px;height:96px}
+  .seal-core{inset-inline-start:-7px;top:calc(8% + 25px);width:44px;height:44px}
+  .bento{grid-template-columns:1fr 1fr;grid-auto-rows:200px}
+  .t1{grid-column:span 2;grid-row:span 2}.t2{grid-column:span 2}
+  .steps{grid-template-columns:1fr}
+  .values{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .bento{grid-template-columns:1fr;grid-auto-rows:220px}
+  .t1,.t2,.t3,.t4{grid-column:span 1;grid-row:span 1}
+  .hero .facts{gap:22px}
+  .row2{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr 1fr;gap:14px}
+  .card h4{font-size:1.15rem}
+  .card .bd{padding:14px}
+  .card .alt{font-size:.9rem}
+  .add{width:38px;height:38px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div>
+    <svg width="200" height="240" viewBox="0 0 200 240"><path d="M20 230 V110 A80 80 0 0 1 180 110 V230 Z"/><path d="M40 230 V115 A60 60 0 0 1 160 115 V230"/></svg>
+    <div class="ln">حلو صفاقسي</div>
+    <div class="sub">HLOU SFAXIEN · AMIRA</div>
+  </div>
+</div>
+
+<header id="hd">
+  <div class="ann" id="ann" hidden></div>
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Hlou Sfaxien">
+      <svg viewBox="0 0 38 44" fill="none"><path d="M2 43V17A17 17 0 0 1 36 17V43Z" stroke="#B8893B" stroke-width="1.6"/><text x="19" y="34" text-anchor="middle" font-family="Aref Ruqaa" font-size="20" fill="#3A241A">ح</text></svg>
+      <span><b>حلو صفاقسي</b><small>by Amira · Sfax</small></span>
+    </a>
+    <nav id="nav">
+      <ul>
+        <li><a href="#histoire" data-i="n1">Notre histoire</a></li>
+        <li><a href="#collection" data-i="n2">Collection</a></li>
+        <li><a href="#occasions" data-i="n3">Occasions</a></li>
+        <li><a href="#commander" data-i="n4">Commander</a></li>
+      </ul>
+    </nav>
+    <div class="nav-r">
+      <button class="lang" id="langBtn">عربي</button>
+      <a href="#collection" class="btn btn-dark" data-i="cta1">Composer ma boîte</a>
+      <button class="burger" id="burger" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="pattern"></div>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow rv" data-i="h_eye">Fait main à Sfax</span>
+      <h1 class="rv" dir="rtl" lang="ar">كل قطعة سعادة… <em>تُصنع بحب</em></h1>
+      <div class="fr-title rv" data-i="h_sub">Chaque pièce, un bonheur fait avec amour.</div>
+      <p class="lead rv" data-i="h_lead">Des douceurs traditionnelles sfaxiennes avec une touche moderne : mlabbes, sablés, bouchées au chocolat, gâteaux et coffrets pour toutes vos occasions.</p>
+      <div class="ctas rv">
+        <a href="#collection" class="btn btn-dark"><span data-i="cta1">Composer ma boîte</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="tel:+21628240737" class="btn btn-line js-tel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span class="ltr js-phone">28 240 737</span></a>
+      </div>
+      <div class="facts rv">
+        <div><b class="ltr">100%</b><span data-i="f1">fait maison</span></div>
+        <div><b>5</b><span data-i="f2">univers gourmands</span></div>
+        <div><b>Sfax</b><span data-i="f3">livraison rapide</span></div>
+      </div>
+    </div>
+    <div class="arch-stage rv">
+      <div class="blob b1"></div><div class="blob b2"></div>
+      <div class="arch-frame"></div>
+      <div class="arch" id="arch"></div>
+      <div class="arch-caption"><span id="archName">Mlabbes de Sfax</span><small id="archAr">ملبّس صفاقسي</small></div>
+      <svg class="seal" viewBox="0 0 120 120"><defs><path id="c" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#c">FAIT MAISON · AVEC AMOUR · SFAX · </textPath></text></svg>
+      <div class="seal-core">♥</div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
+
+<!-- STORY -->
+<section class="story" id="histoire">
+  <div class="wrap">
+    <div class="story-imgs rv">
+      <img class="i1" src="img/coffret-pistache-rose.webp" alt="Bouchées pistache et rose" loading="lazy">
+      <img class="i2" src="img/mlabes-sfax.webp" alt="Mlabbes de Sfax" loading="lazy">
+    </div>
+    <div class="rv">
+      <span class="eyebrow" data-i="s_eye">Notre histoire</span>
+      <h3 dir="rtl" lang="ar">حلويات تقليدية مع لمسة عصرية</h3>
+      <p data-i="s_p1">Hlou Sfaxien, c'est la pâtisserie d'Amira : les recettes de chez nous, celles qu'on retrouve sur les tables de l'Aïd et des fêtes sfaxiennes, préparées à la main avec des produits choisis.</p>
+      <p data-i="s_p2">Pistache, amande, chocolat, eau de rose… on garde le goût d'origine et on lui donne une présentation moderne, pour que chaque boîte fasse plaisir avant même d'être ouverte.</p>
+      <div class="values">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6.6 5.3 5.3 0 0 1 21.3 12C19 16.6 12 21 12 21z"/></svg><b data-i="v1">Fait avec amour</b><span data-i="v1s">Préparé à la main, en petites quantités</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.4 6.9H22l-6 4.4 2.3 7L12 16l-6.3 4.3 2.3-7-6-4.4h7.6z"/></svg><b data-i="v2">Recettes de Sfax</b><span data-i="v2s">Le vrai goût du hlou sfaxien</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13M7.5 8C5 8 5 4 7.5 4 10 4 12 8 12 8s2-4 4.5-4C19 4 19 8 16.5 8"/></svg><b data-i="v3">Prêt à offrir</b><span data-i="v3s">Coffrets soignés pour chaque fête</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTION -->
+<section class="collection" id="collection">
+  <div class="pattern"></div>
+  <div class="wrap">
+    <div class="s-head rv">
+      <h2><span class="ar" data-i="c_alt">مجموعتنا</span><span data-i="c_t">La collection</span></h2>
+      <div>
+        <p data-i="c_p" style="margin-bottom:18px">Ajoutez vos douceurs préférées avec le <b>+</b> pour composer votre boîte, puis envoyez la commande sur WhatsApp.</p>
+        <div class="filters" id="filters"></div>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- OCCASIONS -->
+<section id="occasions">
+  <div class="wrap">
+    <div class="s-head rv">
+      <h2><span class="ar" data-i="o_alt">لكل مناسبة حلوها</span><span data-i="o_t">Pour chaque occasion</span></h2>
+      <p data-i="o_p">Anniversaire, Aïd, retour de Omra ou fin d'année : on prépare la table, les coffrets et le gâteau qui vont avec.</p>
+    </div>
+    <div class="bento">
+      <div class="tile t1 rv" data-f="gateaux"><img src="img/table-anniversaire.webp" alt=""><div class="tx"><b>عيد ميلاد</b><span data-i="o1">Anniversaires & sweet tables</span></div></div>
+      <div class="tile t2 rv" data-f="occasions"><img src="img/coffret-omra.webp" alt="" loading="lazy" style="object-position:center 40%"><div class="tx"><b>عمرة مقبولة</b><span data-i="o2">Coffrets retour de Omra</span></div></div>
+      <div class="tile t3 rv" data-f="traditionnel"><img src="img/halwa-aid.webp" alt=""><div class="tx"><b>العيد</b><span data-i="o3">Hlou de l'Aïd</span></div></div>
+      <div class="tile t4 rv" data-f="gateaux"><img src="img/gateau-pistache.webp" alt=""><div class="tx"><b>رأس العام</b><span data-i="o4">Fin d'année</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section style="padding-top:0" id="commander">
+  <div class="wrap">
+    <div class="s-head rv">
+      <h2><span class="ar" data-i="st_alt">كيفاش تطلب؟</span><span data-i="st_t">Commander, c'est simple</span></h2>
+    </div>
+    <div class="steps">
+      <div class="step rv"><b data-i="st1">Composez votre boîte</b><p data-i="st1p">Choisissez vos douceurs dans la collection et les quantités.</p></div>
+      <div class="step rv"><b data-i="st2">Choisissez la date</b><p data-i="st2p">Indiquez l'occasion et le jour où vous en avez besoin.</p></div>
+      <div class="step rv"><b data-i="st3">Envoyez sur WhatsApp</b><p data-i="st3p">Votre commande part toute prête. Amira vous confirme le prix et la livraison.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section style="padding-top:0">
+  <div class="wrap"><div class="s-head rv"><h2><span class="ar">من مطبخ أميرة</span><span data-i="g_t">Dans la cuisine d'Amira</span></h2><a class="btn btn-line" href="https://www.instagram.com/hlou_sfaxien_amira_kh/" target="_blank" rel="noopener">@hlou_sfaxien_amira_kh</a></div></div>
+  <div class="gal" id="gal"></div>
+</section>
+
+<!-- CTA -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="cta rv">
+      
+      <div style="position:relative">
+        <h2 dir="rtl" lang="ar">اطلبها وخلّي يومك أحلى</h2>
+        <p data-i="cta_p">Commandez par téléphone ou WhatsApp. Livraison rapide à Sfax.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <button class="btn btn-gold" data-open-box data-i="cta_b">Ouvrir ma boîte</button>
+          <a class="btn btn-ghost js-wa" href="https://wa.me/21628240737" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+      <div class="contact-list" style="position:relative">
+        <a class="js-tel" href="tel:+21628240737"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span><small data-i="k1">Téléphone</small><span class="ltr js-phone">28 240 737</span></span></a>
+        <a class="js-ig" href="https://www.instagram.com/hlou_sfaxien_amira_kh/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span><small>Instagram</small><span class="ltr js-igh">@hlou_sfaxien_amira_kh</span></span></a>
+        <a class="js-fb" href="https://www.facebook.com/share/1Cpxd5XJYU/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg><span><small>Facebook</small>Hlou Sfaxien</span></a>
+        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s-8-6.6-8-12a8 8 0 0 1 16 0c0 5.4-8 12-8 12z"/><circle cx="12" cy="10" r="3"/></svg><span><small data-i="k2">Zone</small><span id="zoneTxt">Sfax, Tunisie</span></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> Hlou Sfaxien — حلو صفاقسي · Amira Kh.</span><span data-i="ft">Fait avec amour à Sfax</span></div></footer>
+
+<!-- BOX -->
+<button class="fab" id="fab" data-open-box><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13M7.5 8C5 8 5 4 7.5 4 10 4 12 8 12 8s2-4 4.5-4C19 4 19 8 16.5 8"/></svg><span data-i="fab">Ma boîte</span><span class="n" id="fabN">0</span></button>
+<div class="toast" id="toast"></div>
+<div class="drawer-bg" data-close-box></div>
+<aside class="drawer" aria-label="Ma boîte">
+  <div class="dr-h"><div><h3>علبتي</h3><small data-i="bx_t">Ma boîte gourmande</small></div><button class="x" data-close-box>✕</button></div>
+  <div class="dr-b">
+    <div id="lines"></div>
+    <div class="form">
+      <div class="row2">
+        <div><label data-i="fm1">Votre nom</label><input id="fName" autocomplete="name" maxlength="70"></div>
+        <div><label data-i="fm5">Téléphone</label><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="18" placeholder="2x xxx xxx"></div>
+      </div>
+      <div class="row2">
+        <div><label data-i="fm2">Date souhaitée</label><input id="fDate" type="date"></div>
+        <div><label data-i="fm3">Occasion</label><select id="fOcc"></select></div>
+      </div>
+      <div><label data-i="fm4">Note (prénom sur le gâteau, couleurs, adresse…)</label><textarea id="fNote" maxlength="900"></textarea></div>
+    </div>
+  </div>
+  <div class="dr-f">
+    <div class="total"><span><span data-i="tot">Total indicatif</span><small data-i="tot_s">Prix confirmé par Amira sur WhatsApp</small></span><span id="tot">—</span></div>
+    <button class="btn wa" id="send"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><span data-i="send">Envoyer sur WhatsApp</span></button>
+    <button class="btn btn-dark site-btn" id="sendSite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span data-i="send2">Valider la commande</span></button>
+    <div class="err" id="err"></div>
+    <div class="closed" id="closed" hidden></div>
+  </div>
+</aside>
+<div class="okm" id="okm"><div class="okc"><div class="okic">✓</div><h3 data-i="ok_t">Commande envoyée !</h3><p><span data-i="ok_p">Votre numéro de commande :</span> <b id="okN" class="ltr"></b></p><p data-i="ok_p2">Amira vous contacte très vite pour confirmer le prix et la livraison.</p><button class="btn btn-dark" id="okBtn" data-i="ok_b">Parfait</button></div></div>
+<div class="lb" id="lb" onclick="this.classList.remove('on')"><button class="x">✕</button><img id="lbImg" alt=""></div>
+
+<script type="module" src="js/site.js"></script>
+</body>
+</html>
